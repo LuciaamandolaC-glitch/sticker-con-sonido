@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis stickers con sonido</title>
+<style>
+body {
+  background: #ffe8f1;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+h1 { color: #d64c87; }
+button {
+  background: white;
+  border: 2px solid #f3a4c5;
+  border-radius: 18px;
+  padding: 15px;
+  margin: 8px;
+  font-size: 18px;
+}
+.sticker {
+  font-size: 65px;
+  display: block;
+}
+</style>
+</head>
+<body>
+
+<h1>💕 Mis stickers con sonido 💕</h1>
+<p>¡Tocá un sticker para escuchar su sonido!</p>
+
+<div id="stickers"></div>
+
+<h3>Agregar mi sticker</h3>
+<input type="file" id="imagen" accept="image/*">
+<br><br>
+<input type="file" id="sonido" accept="audio/*">
+<br><br>
+<button onclick="agregar()">Agregar sticker 💗</button>
+
+<script>
+function agregar() {
+  const img = document.getElementById("imagen").files[0];
+  const audio = document.getElementById("sonido").files[0];
+
+  if (!img || !audio) {
+    alert("Elegí una imagen y un sonido");
+    return;
+  }
+
+  const tarjeta = document.createElement("button");
+  const foto = document.createElement("img");
+  const sonido = new Audio(URL.createObjectURL(audio));
+
+  foto.src = URL.createObjectURL(img);
+  foto.style.width = "100px";
+  foto.style.display = "block";
+
+  tarjeta.appendChild(foto);
+  tarjeta.onclick = () => {
+    sonido.currentTime = 0;
+    sonido.play();
+  };
+
+  document.getElementById("stickers").appendChild(tarjeta);
+}
+</script>
+
+</body>
+</html>
